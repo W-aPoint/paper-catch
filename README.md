@@ -19,7 +19,6 @@ paper-catch/
 ├─ data/             SQLite 数据库和导出数据
 ├─ docs/             前端/接口说明
 ├─ scripts/          辅助启动脚本
-├─ .env.example      环境变量示例
 └─ README.md         使用说明
 ```
 
@@ -47,6 +46,35 @@ paper-catch/
 ## 第一次启动
 
 需要同时启动后端和前端。建议打开两个 PowerShell 窗口。
+
+### 0. 创建 `.env`
+
+仓库不会包含 `.env`，因为里面可能放邮箱发送开关和本地数据库路径。第一次使用时，请在项目根目录手动新建：
+
+```text
+D:\codex\paper-catch\.env
+```
+
+文件内容可以直接写成：
+
+```text
+DATABASE_URL=sqlite:///D:/codex/paper-catch/data/paper_catch.db
+CORS_ORIGINS=["http://localhost:3000","http://localhost:5173"]
+EMAIL_DRY_RUN=true
+```
+
+说明：
+
+- `DATABASE_URL` 是本地 SQLite 数据库位置。
+- `CORS_ORIGINS` 是允许访问后端的前端地址。
+- `EMAIL_DRY_RUN=true` 表示邮件测试不真实发送，只检查流程。
+- 如果要真实发送邮件，把它改成：
+
+```text
+EMAIL_DRY_RUN=false
+```
+
+修改 `.env` 后需要重启后端。
 
 ### 1. 启动后端
 
@@ -199,13 +227,13 @@ https://eutils.ncbi.nlm.nih.gov/entrez/eutils
 
 注意：授权码不是邮箱网页登录密码。QQ、163、126、Outlook、Gmail 等邮箱通常需要在邮箱设置中开启 SMTP，并生成授权码或应用专用密码。
 
-默认 `.env` 里是：
+默认 `.env` 里建议先写：
 
 ```text
 EMAIL_DRY_RUN=true
 ```
 
-这表示测试邮件不会真实发送，只会检查配置流程。需要真实发送时，在项目根目录新建或修改 `.env`：
+这表示测试邮件不会真实发送，只会检查配置流程。需要真实发送时，在项目根目录修改 `.env`：
 
 ```text
 EMAIL_DRY_RUN=false
